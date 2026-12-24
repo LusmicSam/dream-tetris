@@ -1,0 +1,59 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f3f0; --card: #ffffff; --ink: #191919; --ink2: #666666; --line: #dddbd6; --well: #eceae5; --grid: #e2dfd9;
+  --accent: #191919; --accent-ink: #ffffff; --wrong: #dc3c3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111111; --card: #191919; --ink: #efefef; --ink2: #9c9c9c; --line: #303030; --well: #0c0c0c; --grid: #1c1c1c;
+    --accent: #efefef; --accent-ink: #191919; }
+}
+.viz-root { --s-loop1: #84b9f3; --s-loop2: #338ced; --s-loop4: #1b64be; --s-loop8: #0e3d7e; --s-layers4: #f47230; --s-layers8: #a63f0b; }
+@media (prefers-color-scheme: dark) {
+  .viz-root { --s-loop1: #1757ac; --s-loop2: #338ced; --s-loop4: #84b9f3; --s-loop8: #cce3fd; --s-layers4: #e76624; --s-layers8: #f7b793; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+main { max-width: 940px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -.02em; }
+h2 { font-size: 19px; margin: 0 0 4px; letter-spacing: -.01em; }
+header p, #chart-note { margin: 0 0 20px; color: var(--ink2); max-width: 68ch; }
+.play { display: grid; grid-template-columns: auto auto minmax(200px, 1fr); gap: 24px; align-items: start; }
+figure { margin: 0; }
+figcaption { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+figcaption span { color: var(--ink2); font-variant-numeric: tabular-nums; }
+figcaption span.bad { color: var(--wrong); font-weight: 600; }
+canvas { display: block; }
+#real, #dream { width: 260px; height: 520px; border-radius: 6px; background: var(--well); }
+.label { display: block; color: var(--ink2); font-size: 13px; }
+.next canvas { width: 104px; height: 60px; margin: 4px 0 16px; }
+.stat { margin-bottom: 18px; min-height: 96px; }
+.stat strong { display: block; font-size: 26px; letter-spacing: -.02em; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.stat span:last-child { color: var(--ink2); font-size: 13px; }
+select, button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 7px 11px; }
+select { width: 100%; margin: 4px 0 14px; }
+.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.buttons .main { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button { cursor: pointer; font-size: 14px; }
+button:hover { border-color: var(--ink2); }
+:focus-visible { outline: 2px solid #257de0; outline-offset: 2px; }
+kbd { font: 12px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; background: var(--card); }
+.keys { margin: 18px 0 6px; font-size: 13px; }
+.hint { margin: 0; color: var(--ink2); font-size: 13px; }
+#results { margin-top: 44px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin-bottom: 8px; }
+.legend i, .tip i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; border-radius: 1px; vertical-align: middle; margin-right: 6px; }
+#chart { position: relative; }
+#chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+#chart text { fill: var(--ink2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.tip { position: absolute; pointer-events: none; background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 14px #0002; white-space: nowrap; }
+.tip div { display: flex; justify-content: space-between; gap: 14px; }
+.scroll { overflow-x: auto; margin-top: 18px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 10px; border-top: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--ink2); font-weight: 500; border-top: 0; vertical-align: bottom; white-space: normal; line-height: 1.3; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+@media (max-width: 860px) {
+  .play { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .play aside { grid-column: 1 / -1; }
+  #real, #dream { width: 100%; height: auto; aspect-ratio: 1 / 2; }
+}

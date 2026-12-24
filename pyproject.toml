@@ -1,0 +1,15 @@
+[project]
+name = "dream-tetris"
+version = "0.1.0"
+description = "Tetris where a tiny looped transformer draws every next frame"
+requires-python = ">=3.12,<3.13"
+dependencies = ["mlx==0.32.5", "numpy"]
+
+[dependency-groups]
+dev = ["pytest", "playwright"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

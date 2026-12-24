@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Tetris</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Dream Tetris</h1>
+    <p>Your keys drive both boards. The left one is a normal game with rules. The right one has no rules:
+      a tiny neural network looks at its own last picture and your key, and draws what it thinks comes next.</p>
+  </header>
+
+  <section class="play">
+    <figure>
+      <figcaption><b>Real game</b><span id="lines">0 lines</span></figcaption>
+      <canvas id="real" aria-label="Real game board"></canvas>
+    </figure>
+    <figure>
+      <figcaption><b>Dream</b><span id="wrong">0 wrong cells</span></figcaption>
+      <canvas id="dream" aria-label="Board drawn by the network"></canvas>
+    </figure>
+    <aside>
+      <div class="next"><span class="label">Next</span><canvas id="next" aria-label="Next piece"></canvas></div>
+      <div class="stat"><span class="label">Dream has been perfect for</span><strong id="life">0 frames</strong><span id="status">No mistakes yet.</span></div>
+      <label class="label" for="model">Network</label>
+      <select id="model"></select>
+      <div class="buttons">
+        <button id="auto" class="main">Let the AI play</button>
+        <button id="wake">Wake the dream up</button>
+        <button id="new">New game</button>
+        <button id="pause">Pause</button>
+      </div>
+      <p class="keys"><kbd>←</kbd> <kbd>→</kbd> move &nbsp; <kbd>↑</kbd> turn &nbsp; <kbd>↓</kbd> down &nbsp; <kbd>Space</kbd> drop</p>
+      <p class="hint">Red cells are where the dream is wrong. “Wake up” copies the real board into it.</p>
+    </aside>
+  </section>
+
+  <section class="viz-root" id="results" hidden>
+    <h2>How long does a dream last?</h2>
+    <p id="chart-note"></p>
+    <div class="legend" id="legend"></div>
+    <div id="chart"></div>
+    <div class="scroll"><table id="table"></table></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
